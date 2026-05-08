@@ -1,14 +1,17 @@
-// @ts-check
 import { defineConfig } from 'astro/config';
-
 import cloudflare from '@astrojs/cloudflare';
 
-// https://astro.build/config
+import react from '@astrojs/react';
+
 export default defineConfig({
   output: 'server',
+
   adapter: cloudflare({
+    //Allows to use wrangelr to acess KEY_BIINDINGS into Astro endpoint
     platformProxy: {
-      enabled: true;
+      enabled: true
     }
-  })
+  }),
+
+  integrations: [react()]
 });
