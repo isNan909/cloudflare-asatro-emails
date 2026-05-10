@@ -17,7 +17,7 @@ export const POST: APIRoute = async ({ request, params }) => {
     const sendEmail = await env.EMAIL.send({
       to: to,
       from: `${YOUR_DOMAIN}`,
-      subject: "Welcome to For Those Who Code channel!",
+      subject: "Welcome to For Those Who Code YT channel!",
       html: "<h1>Hi!</h1><p>Thanks for checking us out.</p>",
       text: "🙏Please subscribe, like for more video contents lke this.",
     });

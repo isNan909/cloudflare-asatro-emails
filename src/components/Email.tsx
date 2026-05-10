@@ -2,19 +2,19 @@ import { useState } from "react";
 
 type Status = "idle" | "sending" | "success" | "error";
 
+type DataResponse = {
+  message: string;
+  success: number;
+  messageId: string;
+  error: any;
+};
+
 export default function EmailForm() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
 
   const isSending = status === "sending";
-
-  type DataResponse = {
-    message: string;
-    success: number;
-    messageId: string;
-    error: any;
-  };
 
   const handleSubmit = async (
     e: React.FormEvent<HTMLFormElement>
